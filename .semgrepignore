@@ -1,0 +1,2 @@
+# Scan everything, including tests/ (Semgrep skips tests/ by default)
+.git/

@@ -1,4 +1,7 @@
 ![Tests](https://github.com/ER723/detection-as-code/actions/workflows/test.yml/badge.svg)
+[![CodeQL](https://github.com/ER723/detection-as-code/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/ER723/detection-as-code/actions/workflows/github-code-scanning/codeql)
+[![Gitleaks](https://github.com/ER723/detection-as-code/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/ER723/detection-as-code/actions/workflows/gitleaks.yml)
+[![Semgrep](https://github.com/ER723/detection-as-code/actions/workflows/semgrep.yml/badge.svg)](https://github.com/ER723/detection-as-code/actions/workflows/semgrep.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/ER723/detection-as-code/badge)](https://scorecard.dev/viewer/?uri=github.com/ER723/detection-as-code)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/detection-as-code)](https://www.repo-grade.com/report/er723/detection-as-code)
 
