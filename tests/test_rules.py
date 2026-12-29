@@ -27,9 +27,9 @@ def load_rule_fixture_pairs():
         fixture_path = os.path.join(FIXTURES_DIR, f"{rule_name}.json")
         if not os.path.exists(fixture_path):
             continue
-        with open(rule_path) as f:
+        with open(rule_path, encoding="utf-8") as f:
             rule = yaml.safe_load(f)
-        with open(fixture_path) as f:
+        with open(fixture_path, encoding="utf-8") as f:
             fixtures = json.load(f)
         pairs.append((rule_name, rule, fixtures))
     return pairs
@@ -61,3 +61,15 @@ def test_true_negatives_do_not_fire(rule_name, rule, fixtures):
             f"[{rule_name}] Expected NO MATCH for true negative '{case['name']}' "
             f"but rule fired (false positive)."
         )
+
+
+def test_condition_with_code_is_rejected():
+    """A rule condition must never be able to run arbitrary Python."""
+    rule = {
+        "detection": {
+            "selection": {"a": "1"},
+            "condition": "selection and print('code ran') is None",
+        }
+    }
+    with pytest.raises(ValueError):
+        evaluate(rule, {"a": "1"})

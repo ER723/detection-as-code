@@ -10,7 +10,7 @@ through sigma-cli to a real backend (Splunk/Elastic/etc) — this harness
 tests the detection LOGIC, not full-scale query execution.
 """
 
-import re
+import ast
 
 
 def _field_matches(field_raw, expected, log):
@@ -57,10 +57,30 @@ def evaluate(rule, log):
         if name != "condition"
     }
 
-    # Safe: condition_str comes only from our own rule files, not external input.
-    expr = condition_str
-    for name in sorted(block_results, key=len, reverse=True):
-        expr = re.sub(rf"\b{re.escape(name)}\b", str(block_results[name]), expr)
-    expr = expr.replace(" and ", " and ").replace(" not ", " not ")
+    return _eval_condition(condition_str, block_results)
 
-    return eval(expr)
+
+def _eval_condition(condition_str, block_results):
+    """Evaluate a Sigma condition (names combined with and / or / not).
+
+    The condition is parsed with ast and only boolean operators, names that
+    refer to detection blocks, and parentheses are accepted. Anything else
+    raises ValueError, so a malformed or malicious rule can never execute code.
+    """
+    tree = ast.parse(condition_str, mode="eval")
+
+    def walk(node):
+        if isinstance(node, ast.Expression):
+            return walk(node.body)
+        if isinstance(node, ast.BoolOp):
+            values = [walk(v) for v in node.values]
+            return all(values) if isinstance(node.op, ast.And) else any(values)
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+            return not walk(node.operand)
+        if isinstance(node, ast.Name):
+            if node.id not in block_results:
+                raise ValueError(f"Unknown detection block in condition: {node.id}")
+            return block_results[node.id]
+        raise ValueError(f"Unsupported syntax in condition: {type(node).__name__}")
+
+    return walk(tree)
