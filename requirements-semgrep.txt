@@ -586,9 +586,9 @@ packaging==26.4 \
     # via
     #   -r merged.in
     #   opentelemetry-instrumentation
-peewee==3.19.0 \
-    --hash=sha256:de220b94766e6008c466e00ce4ba5299b9a832117d9eb36d45d0062f3cfd7417 \
-    --hash=sha256:f88292a6f0d7b906cb26bca9c8599b8f4d8920ebd36124400d0cbaaaf915511f
+peewee==4.5.5 \
+    --hash=sha256:87e5b50d73371ce4da89a80828b65ec062292ca7336eb3d44f93d3127c739535 \
+    --hash=sha256:d6afbc403a1eef3255aa84ce048758287585f0a167735ba8de381ee7a67f17ff
     # via -r merged.in
 protobuf==7.37.1 \
     --hash=sha256:31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019 \
