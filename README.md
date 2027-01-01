@@ -5,6 +5,7 @@
 [![Bandit](https://github.com/ER723/detection-as-code/actions/workflows/bandit.yml/badge.svg)](https://github.com/ER723/detection-as-code/actions/workflows/bandit.yml)
 [![Quality gate status](https://sonarqube.us/api/project_badges/measure?project=ER723_detection-as-code&metric=alert_status)](https://sonarqube.us/summary/new_code?id=ER723_detection-as-code)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/ER723/detection-as-code/badge)](https://scorecard.dev/viewer/?uri=github.com/ER723/detection-as-code)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19130/badge)](https://www.bestpractices.dev/projects/19130)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/detection-as-code)](https://www.repo-grade.com/report/er723/detection-as-code)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![License: MIT](https://img.shields.io/github/license/ER723/detection-as-code)](https://github.com/ER723/detection-as-code/blob/main/LICENSE)
