@@ -2,6 +2,7 @@
 [![CodeQL](https://github.com/ER723/detection-as-code/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/ER723/detection-as-code/actions/workflows/github-code-scanning/codeql)
 [![Gitleaks](https://github.com/ER723/detection-as-code/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/ER723/detection-as-code/actions/workflows/gitleaks.yml)
 [![Semgrep](https://github.com/ER723/detection-as-code/actions/workflows/semgrep.yml/badge.svg)](https://github.com/ER723/detection-as-code/actions/workflows/semgrep.yml)
+[![Bandit](https://github.com/ER723/detection-as-code/actions/workflows/bandit.yml/badge.svg)](https://github.com/ER723/detection-as-code/actions/workflows/bandit.yml)
 [![Quality gate status](https://sonarqube.us/api/project_badges/measure?project=ER723_detection-as-code&metric=alert_status)](https://sonarqube.us/summary/new_code?id=ER723_detection-as-code)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/ER723/detection-as-code/badge)](https://scorecard.dev/viewer/?uri=github.com/ER723/detection-as-code)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/detection-as-code)](https://www.repo-grade.com/report/er723/detection-as-code)
