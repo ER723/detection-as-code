@@ -1,12 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "detection-as-code"
 version = "0.1.0"
 description = "Sigma detection rules with true-positive and true-negative tests, run in CI"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
+authors = [{ name = "Anggasukmana Adisastra" }]
 
 # Test and lint tooling is pinned with hashes in requirements.txt.
+
+[project.urls]
+Homepage = "https://github.com/ER723/detection-as-code"
+Repository = "https://github.com/ER723/detection-as-code"
+Issues = "https://github.com/ER723/detection-as-code/issues"
+
+# This repo is rules plus tests, not an importable library, so no Python
+# packages are declared. The build produces a metadata-only distribution.
+[tool.setuptools]
+py-modules = []
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
