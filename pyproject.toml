@@ -1,0 +1,13 @@
+[project]
+name = "detection-as-code"
+version = "0.1.0"
+description = "Sigma detection rules with true-positive and true-negative tests, run in CI"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+
+# Test and lint tooling is pinned with hashes in requirements.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

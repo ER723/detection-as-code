@@ -36,9 +36,13 @@ Every "near-miss" fixture exists specifically to prove the rule's filter logic w
 `tests/sigma_evaluator.py` is a small, honestly-scoped evaluator — **not a full SIEM query engine**. It implements enough of the Sigma detection spec (field modifiers, AND/OR/NOT logic) to verify selection logic against fixtures. Real deployment still goes through `sigma-cli` to convert rules to a real backend (Splunk, Elastic, Sentinel, etc.) — this harness tests the *logic*, not full-scale query execution.
 
 ```bash
-pip install pyyaml pytest
-pytest tests/ -v
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+make test    # runs: pytest -v
+make lint    # runs: ruff check .
 ```
+
+No environment variables are needed (see `.env.example`).
 
 ## CI
 
