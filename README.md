@@ -7,6 +7,7 @@
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/ER723/detection-as-code/badge)](https://scorecard.dev/viewer/?uri=github.com/ER723/detection-as-code)
 [![RepoGrade](https://www.repo-grade.com/api/badge/er723/detection-as-code)](https://www.repo-grade.com/report/er723/detection-as-code)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![License: MIT](https://img.shields.io/github/license/ER723/detection-as-code)](https://github.com/ER723/detection-as-code/blob/main/LICENSE)
 
 **[See the tests actually running →](https://github.com/ER723/detection-as-code/actions)**
 
