@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
-      - run: "pip install --only-binary :all: semgrep==1.190.0"
+      - run: "pip install --only-binary :all: --require-hashes -r requirements-semgrep.txt"
       - run: semgrep scan --config p/python --config p/github-actions --metrics=off --error .
