@@ -73,3 +73,17 @@ def test_condition_with_code_is_rejected():
     }
     with pytest.raises(ValueError):
         evaluate(rule, {"a": "1"})
+
+
+@pytest.mark.parametrize("condition", ["", "selection and", "((", "not", "selection selection", "\x00"])
+def test_malformed_condition_raises_value_error(condition):
+    """Malformed conditions raise ValueError, not SyntaxError (found by fuzzing)."""
+    rule = {"detection": {"selection": {"a": "1"}, "condition": condition}}
+    with pytest.raises(ValueError):
+        evaluate(rule, {"a": "1"})
+
+
+def test_deeply_nested_condition_raises_value_error():
+    rule = {"detection": {"selection": {"a": "1"}, "condition": "not " * 3000 + "selection"}}
+    with pytest.raises(ValueError):
+        evaluate(rule, {"a": "1"})

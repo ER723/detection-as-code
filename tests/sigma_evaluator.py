@@ -67,7 +67,10 @@ def _eval_condition(condition_str, block_results):
     refer to detection blocks, and parentheses are accepted. Anything else
     raises ValueError, so a malformed or malicious rule can never execute code.
     """
-    tree = ast.parse(condition_str, mode="eval")
+    try:
+        tree = ast.parse(condition_str, mode="eval")
+    except (SyntaxError, ValueError, RecursionError, MemoryError) as exc:
+        raise ValueError(f"Invalid condition: {type(exc).__name__}") from None
 
     def walk(node):
         if isinstance(node, ast.Expression):
@@ -83,4 +86,7 @@ def _eval_condition(condition_str, block_results):
             return block_results[node.id]
         raise ValueError(f"Unsupported syntax in condition: {type(node).__name__}")
 
-    return walk(tree)
+    try:
+        return walk(tree)
+    except RecursionError:
+        raise ValueError("Condition is nested too deeply") from None
